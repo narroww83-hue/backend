@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  message   String
+  subject   String   // Admission, General Inquiry, etc.
+  createdAt DateTime @default(now())
+}
+
+model JobApplication {
+  id            String   @id @default(cuid())
+  name          String
+  email         String
+  phone         String
+  qualification String
+  experience    String
+  position      String   // PRT, TGT, etc.
+  resumeUrl     String   // Path to uploaded PDF
+  createdAt     DateTime @default(now())
+}
